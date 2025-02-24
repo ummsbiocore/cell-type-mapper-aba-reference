@@ -7,8 +7,39 @@ if (!params.unlabeled_input){params.unlabeled_input = ""}
 if (!params.marker_json){params.marker_json = ""} 
 
 g_2_1_g_8 = file(params.h5_input, type: 'any')
-g_9_2_g_8 = file(params.unlabeled_input, type: 'any')
+if (params.unlabeled_input){
+   Channel.fromPath(params.unlabeled_input, type: 'any').map{ file -> tuple(file.baseName, file) }.set{g_9_0_g_12}
+} else {
+	g_9_0_g_12 = Channel.empty()
+}
 g_11_0_g_8 = file(params.marker_json, type: 'any')
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 8
+    $MEMORY = 32 
+}
+//* platform
+//* platform
+//* autofill
+
+process prepare_h5ad {
+
+input:
+ tuple val(name), file(input_rds)
+
+output:
+ path "${name}.h5ad"  ,emit:g_12_h5ad02_g_8 
+
+container "quay.io/viascientific/cell_type_mapper_helper:1.0.0"
+
+script:
+
+"""
+ls
+prepare_h5ad.R ${input_rds}
+"""
+}
 
 //* autofill
 if ($HOSTNAME == "default"){
@@ -64,7 +95,11 @@ python -m cell_type_mapper.cli.from_specified_markers \
 workflow {
 
 
-map_unlabeled_data(g_11_0_g_8,g_2_1_g_8,g_9_2_g_8)
+prepare_h5ad(g_9_0_g_12)
+g_12_h5ad02_g_8 = prepare_h5ad.out.g_12_h5ad02_g_8
+
+
+map_unlabeled_data(g_11_0_g_8,g_2_1_g_8,g_12_h5ad02_g_8)
 g_8_csvout00 = map_unlabeled_data.out.g_8_csvout00
 
 
