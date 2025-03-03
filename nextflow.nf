@@ -31,7 +31,7 @@ input:
 output:
  path "${name}.h5ad"  ,emit:g_12_h5ad02_g_8 
 
-container "quay.io/viascientific/cell_type_mapper_helper:1.0.0"
+container "quay.io/viascientific/cell_type_mapper_helper:1.0.1"
 
 script:
 
