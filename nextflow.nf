@@ -17,7 +17,7 @@ g_11_0_g_8 = file(params.marker_json, type: 'any')
 //* autofill
 if ($HOSTNAME == "default"){
     $CPU  = 8
-    $MEMORY = 32 
+    $MEMORY = 64 
 }
 //* platform
 //* platform
@@ -31,7 +31,7 @@ input:
 output:
  path "${name}.h5ad"  ,emit:g_12_h5ad02_g_8 
 
-container "quay.io/viascientific/cell_type_mapper_helper:1.0.1"
+container "quay.io/viascientific/cell_type_mapper_helper:1.0.2"
 
 script:
 
